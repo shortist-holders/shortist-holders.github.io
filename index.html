@@ -219,7 +219,9 @@ details.manifesto-full[open] summary { border-bottom: 1px solid rgba(255,255,255
 .manifesto-full .closing { font-weight: 700; margin-top: 14px; color: var(--gold-hi); }
 
 /* links */
-.links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.links { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+.links .link { grid-column: span 2; }
+.links .link:nth-child(4) { grid-column: 2 / span 2; }
 .link { padding: 28px 26px; display: flex; flex-direction: column; gap: 8px; position: relative; text-decoration: none; color: var(--text); transition: border-color .2s; }
 .link:hover { border-color: rgba(249,216,152,0.45); }
 .link .kind { font-weight: 700; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange-hi); }
@@ -311,14 +313,16 @@ html.cn [data-lang="cn"] { display: revert !important; }
   .manifesto .qm { font-size: 150px; left: 16px; }
   details.manifesto-full { padding: 4px 20px; }
   .links { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .links .link, .links .link:nth-child(4) { grid-column: auto; }
+  .links .link:last-child { grid-column: 1 / -1; }
   .link { padding: 20px 16px; }
   .link .val { font-size: 16px; }
   .link .go { right: 14px; top: 18px; }
   footer.foot { margin-top: 72px; flex-direction: column; gap: 10px; align-items: flex-start; }
 }
-  .disclaimer{margin-top:44px;padding:18px 0 8px;border-top:1px solid rgba(255,255,255,.06);color:rgba(154,164,181,.72);font-size:11.5px;line-height:1.65;letter-spacing:.005em}
+  .disclaimer{margin-top:44px;padding:18px 0 8px;border-top:1px solid rgba(255,255,255,.06);color:rgba(154,164,181,.72);font-size:11.5px;line-height:1.65;letter-spacing:.005em;text-align:center}
   .disclaimer-title{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:rgba(154,164,181,.85);margin:0 0 6px}
-  .disclaimer p{margin:0}
+  .disclaimer p{margin:0 auto;max-width:960px;text-align:center}
 </style>
 <script>
   (function () {
@@ -340,6 +344,7 @@ html.cn [data-lang="cn"] { display: revert !important; }
     <nav class="tabs" aria-label="Sections">
       <a class="active" href="./" aria-current="page"><span data-lang="en">SH Token</span><span data-lang="ru">Токен SH</span><span data-lang="cn">SH 代币</span></a>
       <a href="./swap/"><span data-lang="en">Swap</span><span data-lang="ru">Обмен</span><span data-lang="cn">兑换</span></a>
+      <a href="./epoch0/">Epoch 0</a>
       <a href="./bears/">SH Suit Bears</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
@@ -641,6 +646,7 @@ html.cn [data-lang="cn"] { display: revert !important; }
       <a class="link glass" href="https://x.com/OfficialSHsui" target="_blank" rel="noopener"><span class="go">↗</span><div class="kind">X</div><div class="val">@OfficialSHsui</div></a>
       <a class="link glass" href="https://t.me/SH_sui" target="_blank" rel="noopener"><span class="go">↗</span><div class="kind">Telegram</div><div class="val">@SH_sui</div></a>
       <a class="link glass" href="./swap/"><span class="go">→</span><div class="kind"><span data-lang="en">Swap</span><span data-lang="ru">Обмен</span><span data-lang="cn">兑换</span></div><div class="val"><span data-lang="en">Swap</span><span data-lang="ru">Обмен</span><span data-lang="cn">兑换</span></div></a>
+      <a class="link glass" href="./epoch0/"><span class="go">→</span><div class="kind">NFT</div><div class="val">Epoch 0</div></a>
       <a class="link glass" href="./bears/"><span class="go">→</span><div class="kind">NFT</div><div class="val">SH Suit Bears</div></a>
     </div>
   </section>
