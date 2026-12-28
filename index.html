@@ -13,9 +13,14 @@
 <style>
   :root { --bg:#0b0d12; --card:#141821; --line:#232a38; --text:#e8ecf3; --muted:#9aa4b5; --accent:#4da3ff; --warn:#f0b429; }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height:1.6; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", Arial, sans-serif; line-height:1.6; }
   .wrap { max-width: 860px; margin: 0 auto; padding: 24px 20px 48px; }
-  header.top { display:flex; justify-content:flex-end; }
+  header.top { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; }
+  .tabs a { color:var(--muted); text-decoration:none; border:1px solid var(--line); border-radius:8px; padding:6px 12px; font-size:14px; }
+  .tabs a:hover { color:var(--text); border-color:var(--accent); }
+  .tabs a.active { color:var(--text); border-color:var(--accent); background:#0e1118; }
+  .lang { display:flex; gap:6px; }
   .lang button { background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:8px; padding:6px 12px; cursor:pointer; font-size:14px; }
   .lang button.active { color:var(--text); border-color:var(--accent); }
   .hero { text-align:center; padding: 24px 0 8px; }
@@ -26,6 +31,7 @@
   .tagline .hash { color: var(--accent); }
   section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-top: 22px; }
   h2 { margin: 0 0 12px; font-size: 20px; }
+  h3 { margin: 18px 0 6px; font-size: 16px; color: var(--accent); }
   table { width:100%; border-collapse: collapse; }
   td { padding: 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
   tr:last-child td { border-bottom: none; }
@@ -33,24 +39,53 @@
   code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; word-break: break-all; background:#0e1118; padding: 2px 6px; border-radius: 6px; }
   .notice { border-left: 4px solid var(--warn); }
   ul { padding-left: 20px; margin: 8px 0 0; }
+  a { color: var(--accent); }
   .links { display:flex; flex-wrap:wrap; gap: 12px; }
   .links a { color: var(--text); text-decoration: none; border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; background:#0e1118; }
   .links a:hover { border-color: var(--accent); }
+  .timeline { list-style:none; padding:0; margin: 6px 0 0; }
+  .timeline li { position:relative; padding: 0 0 18px 22px; border-left: 2px solid var(--line); margin-left: 6px; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li::before { content:""; position:absolute; left:-7px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--accent); border:2px solid var(--card); }
+  .timeline .when { font-weight:600; color:var(--accent); }
+  .timeline p { margin: 4px 0 0; }
+  details.manifesto { border:1px solid var(--line); border-radius:10px; background:#0e1118; padding: 4px 16px; }
+  details.manifesto summary { cursor:pointer; padding: 10px 0; font-weight:600; }
+  details.manifesto[open] summary { border-bottom:1px solid var(--line); margin-bottom: 8px; }
+  .manifesto .m-title { font-weight:700; letter-spacing:.06em; margin: 12px 0 8px; }
+  .manifesto p { margin: 8px 0; }
+  .manifesto ul { margin-top: 4px; }
+  .manifesto .lines { margin: 8px 0; }
+  .fine { color: var(--muted); font-size: 14px; border-left: 3px solid var(--line); padding-left: 12px; margin: 0 0 12px; }
+  .closing { font-weight:600; margin-top: 14px; }
   footer { color: var(--muted); font-size: 13px; text-align:center; margin-top: 28px; }
-  [data-lang="ru"] { display: none; }
-  body.ru [data-lang="en"] { display: none; }
-  body.ru [data-lang="ru"] { display: block; }
-  body.ru td[data-lang="ru"], body.ru span[data-lang="ru"] { display: inline; }
-  body.ru li[data-lang="ru"] { display: list-item; }
+
+  /* Show only the active language */
+  [data-lang] { display: none !important; }
+  html:not(.ru):not(.cn) [data-lang="en"] { display: revert !important; }
+  html.ru [data-lang="ru"] { display: revert !important; }
+  html.cn [data-lang="cn"] { display: revert !important; }
+
   @media (max-width: 520px) { td { display:block; } td:first-child { width:100%; padding-bottom:0; border-bottom:none; } td:last-child { padding-top:0; } }
 </style>
+<script>
+  (function () {
+    var saved = null; try { saved = localStorage.getItem('sh-lang'); } catch (e) {}
+    if (saved === 'ru' || saved === 'cn') document.documentElement.classList.add(saved);
+  })();
+</script>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
+    <nav class="tabs" aria-label="Sections">
+      <a class="active" href="./" aria-current="page"><span data-lang="en">SH Token</span><span data-lang="ru">Токен SH</span><span data-lang="cn">SH 代币</span></a>
+      <a href="./bears/">SH Suit Bears</a>
+    </nav>
     <div class="lang" role="group" aria-label="Language">
       <button id="btn-en" class="active" type="button">EN</button>
       <button id="btn-ru" type="button">RU</button>
+      <button id="btn-cn" type="button">CN</button>
     </div>
   </header>
 
@@ -59,70 +94,286 @@
     <h1>Shortist Holders <span class="ticker">(SH)</span></h1>
     <div data-lang="en" class="ticker">Community Token on Sui</div>
     <div data-lang="ru" class="ticker">Токен сообщества на Sui</div>
+    <div data-lang="cn" class="ticker">Sui 上的社区代币</div>
     <p class="tagline" data-lang="en">Tired of hype and empty promises? Shortist Holders is for those who stay, build and hold together. <span class="hash">#HodlSH</span></p>
     <p class="tagline" data-lang="ru">Устал от хайпа и пустых обещаний? Shortist Holders для тех, кто остаётся, строит и держит вместе. <span class="hash">#HodlSH</span></p>
+    <p class="tagline" data-lang="cn">厌倦了炒作和空洞的承诺？Shortist Holders 属于那些留下来、一起建设、一起持有的人。<span class="hash">#HodlSH</span></p>
   </div>
 
   <section>
     <h2 data-lang="en">Tokenomics</h2>
     <h2 data-lang="ru">Токеномика</h2>
+    <h2 data-lang="cn">代币经济学</h2>
     <table>
-      <tr><td><span data-lang="en">Network</span><span data-lang="ru">Сеть</span></td><td>Sui</td></tr>
-      <tr><td><span data-lang="en">Name</span><span data-lang="ru">Название</span></td><td>Shortist Holders</td></tr>
-      <tr><td><span data-lang="en">Ticker</span><span data-lang="ru">Тикер</span></td><td>SH</td></tr>
-      <tr><td><span data-lang="en">Total Supply</span><span data-lang="ru">Общий выпуск</span></td><td><span data-lang="en">10,000,000,000 SH (Fixed)</span><span data-lang="ru">10 000 000 000 SH (фиксированный)</span></td></tr>
+      <tr><td><span data-lang="en">Network</span><span data-lang="ru">Сеть</span><span data-lang="cn">网络</span></td><td>Sui</td></tr>
+      <tr><td><span data-lang="en">Name</span><span data-lang="ru">Название</span><span data-lang="cn">名称</span></td><td>Shortist Holders</td></tr>
+      <tr><td><span data-lang="en">Ticker</span><span data-lang="ru">Тикер</span><span data-lang="cn">代号</span></td><td>SH</td></tr>
+      <tr>
+        <td><span data-lang="en">Total Supply</span><span data-lang="ru">Общий выпуск</span><span data-lang="cn">总供应量</span></td>
+        <td><span data-lang="en">10,000,000,000 SH (Fixed)</span><span data-lang="ru">10 000 000 000 SH (фиксированный)</span><span data-lang="cn">10,000,000,000 SH（固定）</span></td>
+      </tr>
       <tr><td>Decimals</td><td>6</td></tr>
-      <tr><td><span data-lang="en">Contract properties</span><span data-lang="ru">Свойства контракта</span></td>
-          <td><span data-lang="en">Fixed supply (no minting), immutable metadata, no admin controls, no blacklist / deny list.</span><span data-lang="ru">Фиксированный выпуск (допечатать нельзя), неизменяемые метаданные, нет админа, нет чёрного списка (deny list).</span></td></tr>
-      <tr><td><span data-lang="en">New coin type</span><span data-lang="ru">Новый coin type</span></td>
-          <td><span data-lang="en">Not published yet. It will be listed here once live.</span><span data-lang="ru">Ещё не опубликован. Появится здесь после запуска.</span></td></tr>
-      <tr><td><span data-lang="en">Icon</span><span data-lang="ru">Иконка</span></td>
-          <td><a href="./sh-icon.png" style="color:var(--accent)">sh-icon.png</a> (1000×1000) · <a href="./sh-icon-256.png" style="color:var(--accent)">sh-icon-256.png</a> (256×256)</td></tr>
+      <tr>
+        <td><span data-lang="en">Contract properties</span><span data-lang="ru">Свойства контракта</span><span data-lang="cn">合约特性</span></td>
+        <td>
+          <span data-lang="en">Built on the Sui <code>sui::coin_registry</code> standard. Fixed supply (no minting), immutable metadata (<code>MetadataCap</code> destroyed in <code>init</code>), 0% buy/sell tax, no admin controls, no blacklist / deny list.</span>
+          <span data-lang="ru">Создан по стандарту Sui <code>sui::coin_registry</code>. Фиксированный выпуск (допечатать нельзя), неизменяемые метаданные (<code>MetadataCap</code> уничтожается в <code>init</code>), налог на покупку/продажу 0%, нет админа, нет чёрного списка (deny list).</span>
+          <span data-lang="cn">基于 Sui <code>sui::coin_registry</code> 标准构建。固定供应量（无法增发），元数据不可更改（<code>MetadataCap</code> 在 <code>init</code> 中销毁），买卖税 0%，无管理员权限，无黑名单 / deny list。</span>
+        </td>
+      </tr>
+      <tr>
+        <td><span data-lang="en">Migration &amp; Liquidity plan</span><span data-lang="ru">План миграции и ликвидности</span><span data-lang="cn">迁移与流动性计划</span></td>
+        <td>
+          <span data-lang="en">1:1 balance migration for all legacy SH holders. Liquidity is split 50/50 across two independent Sui DEX pools — <strong>Bluefin</strong> and <strong>Cetus</strong> (2% fee tier, Full Range) — so SH never depends on a single DEX.</span>
+          <span data-lang="ru">Миграция балансов 1:1 для всех холдеров старого SH. Ликвидность делится 50/50 между двумя независимыми пулами на DEX в сети Sui — <strong>Bluefin</strong> и <strong>Cetus</strong> (комиссия пула 2%, Full Range), — чтобы SH никогда не зависел от одного DEX.</span>
+          <span data-lang="cn">所有旧版 SH 持有者的余额按 1:1 迁移。流动性按 50/50 分配到两个相互独立的 Sui DEX 池——<strong>Bluefin</strong> 和 <strong>Cetus</strong>（2% 手续费档位，Full Range）——使 SH 永远不依赖单一 DEX。</span>
+        </td>
+      </tr>
+      <tr>
+        <td><span data-lang="en">Ecosystem utility</span><span data-lang="ru">Польза в экосистеме</span><span data-lang="cn">生态用途</span></td>
+        <td>
+          <span data-lang="en">SH Suit Bears NFT collection: 500 bears, 100% backed in SH with a full redemption reserve. <a href="./bears/">Open SH Suit Bears</a></span>
+          <span data-lang="ru">NFT-коллекция SH Suit Bears: 500 медведей, на 100% обеспеченных SH с полным резервом на выкуп. <a href="./bears/">Открыть SH Suit Bears</a></span>
+          <span data-lang="cn">SH Suit Bears NFT 系列：500 只熊，100% 由 SH 支持，并设有完整的赎回储备。<a href="./bears/">打开 SH Suit Bears</a></span>
+        </td>
+      </tr>
+      <tr>
+        <td><span data-lang="en">New coin type</span><span data-lang="ru">Новый coin type</span><span data-lang="cn">新的 coin type</span></td>
+        <td><span data-lang="en">Not published yet. It will be listed here once live.</span><span data-lang="ru">Ещё не опубликован. Появится здесь после запуска.</span><span data-lang="cn">尚未公布。上线后将在此处列出。</span></td>
+      </tr>
+      <tr>
+        <td><span data-lang="en">Icon</span><span data-lang="ru">Иконка</span><span data-lang="cn">图标</span></td>
+        <td><a href="./sh-icon.png">sh-icon.png</a> (1000×1000) · <a href="./sh-icon-256.png">sh-icon-256.png</a> (256×256)</td>
+      </tr>
     </table>
+  </section>
+
+  <section>
+    <h2 data-lang="en">History of SH</h2>
+    <h2 data-lang="ru">История SH</h2>
+    <h2 data-lang="cn">SH 历史</h2>
+
+    <ul class="timeline" data-lang="en">
+      <li><span class="when">Oct 2025</span><p>Legacy SH launched on Sui via Turbos Fun (<code>0x66989a1d8594573e194c15dbc4fc63c28f30e4de495c00f63e1ce1ae5c2e26e0::sh::SH</code>).</p></li>
+      <li><span class="when">Dec 2026</span><p>6,520,002,298 SH (65.2% of the legacy supply) permanently at <code>0x0</code>, including 6,000,000,000 SH sent there on December 17, 2026. Manifesto v2 published. Community giveaways, the SH Genesis NFT, and on-chain breakdowns.</p></li>
+      <li><span class="when">Dec 2026</span><p>Following Turbos Finance's wind-down announcement, Shortist Holders began migrating to a clean, independent Sui contract (Shortist Holders, SH) with a 1:1 holder distribution and split liquidity across Bluefin and Cetus.</p></li>
+      <li><span class="when">Jan 2027</span><p>Planned launch of the SH Suit Bears NFT collection: 500 suited bears backed in SH, opening January 7, 2027 at 12:00 UTC+7.</p></li>
+    </ul>
+
+    <ul class="timeline" data-lang="ru">
+      <li><span class="when">Октябрь 2025</span><p>Старый SH запущен в сети Sui через Turbos Fun (<code>0x66989a1d8594573e194c15dbc4fc63c28f30e4de495c00f63e1ce1ae5c2e26e0::sh::SH</code>).</p></li>
+      <li><span class="when">Декабрь 2026</span><p>6 520 002 298 SH (65,2% эмиссии старого токена) навсегда на адресе <code>0x0</code>, из них 6 000 000 000 SH отправлены туда 17 декабря 2026 года. Опубликован Манифест v2. Раздачи для сообщества, NFT SH Genesis и ончейн-разборы.</p></li>
+      <li><span class="when">Декабрь 2026</span><p>После объявления о закрытии Turbos Finance проект Shortist Holders начал переход на чистый независимый контракт в сети Sui (Shortist Holders, SH) с распределением холдерам 1:1 и ликвидностью, разделённой между Bluefin и Cetus.</p></li>
+      <li><span class="when">Январь 2027</span><p>Планируемый запуск NFT-коллекции SH Suit Bears: 500 медведей в костюмах с обеспечением в SH, открытие 7 января 2027 года в 12:00 (UTC+7).</p></li>
+    </ul>
+
+    <ul class="timeline" data-lang="cn">
+      <li><span class="when">2025 年 10 月</span><p>旧版 SH 通过 Turbos Fun 在 Sui 上线（<code>0x66989a1d8594573e194c15dbc4fc63c28f30e4de495c00f63e1ce1ae5c2e26e0::sh::SH</code>）。</p></li>
+      <li><span class="when">2026 年 12 月</span><p>6,520,002,298 SH（旧版总量的 65.2%）永久位于 <code>0x0</code>，其中 6,000,000,000 SH 于 2026 年 12 月 17 日转入该地址。发布宣言 v2。社区空投、SH Genesis NFT 以及链上分析。</p></li>
+      <li><span class="when">2026 年 12 月</span><p>在 Turbos Finance 宣布停止运营后，Shortist Holders 开始迁移到一个干净、独立的 Sui 合约（Shortist Holders，SH），向持有者按 1:1 分发，并将流动性分配到 Bluefin 和 Cetus。</p></li>
+      <li><span class="when">2027 年 1 月</span><p>计划推出 SH Suit Bears NFT 系列：500 只身着西装、由 SH 支持的熊，于 2027 年 1 月 7 日 12:00（UTC+7）开放。</p></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 data-lang="en">Manifesto v2</h2>
+    <h2 data-lang="ru">Манифест v2</h2>
+    <h2 data-lang="cn">宣言 v2</h2>
+
+    <p class="fine" data-lang="en">Manifesto v2 describes the legacy SH token <code>0x66989a1d…::sh::SH</code>. The burn figures below (6,520,002,298 SH, 65.2%) refer to the legacy SH burn in December 2026, before the 1:1 migration to the new SH. The contract address and the Turbos liquidity mentioned in the text belong to the legacy token.</p>
+    <p class="fine" data-lang="ru">Манифест v2 описывает старый токен SH <code>0x66989a1d…::sh::SH</code>. Цифры сжигания ниже (6 520 002 298 SH, 65,2%) относятся к сжиганию старого SH в декабре 2026 года, до миграции 1:1 в новый SH. Адрес контракта и ликвидность на Turbos в тексте относятся к старому токену.</p>
+    <p class="fine" data-lang="cn">宣言 v2 描述的是旧版 SH 代币 <code>0x66989a1d…::sh::SH</code>。下文的销毁数据（6,520,002,298 SH，65.2%）指的是 2026 年 12 月旧版 SH 的销毁，发生在按 1:1 迁移到新 SH 之前。文中提到的合约地址和 Turbos 流动性均属于旧版代币。</p>
+
+    <details class="manifesto" data-lang="en">
+      <summary>Read the full Manifesto v2 (EN)</summary>
+      <p class="m-title">MANIFESTO · v2</p>
+      <p class="lines">The world has gone deaf from hype.<br>Tokens multiply, bulls roar, and common sense burns away in gas fees.</p>
+      <p class="lines">SHORTIST is anti-meme, anti-promise, anti-hype.<br>It's not just a token. It's a philosophy of seeing clearly.</p>
+      <p class="lines">You don't chase profit.<br>You wait.<br>You watch.<br>You hold what you believe in.</p>
+      <h3>1. WHY SHORTIST</h3>
+      <p>A shortist doesn't believe promises. He believes numbers that can be verified. That's why SH has no "to the moon" roadmaps, no promised Xs and no team printing tokens at night. There is code on Sui, and anyone can open it.</p>
+      <h3>2. THE TOKEN</h3>
+      <ul>
+        <li>Network: Sui</li>
+        <li>Contract: <code>0x66989a1d8594573e194c15dbc4fc63c28f30e4de495c00f63e1ce1ae5c2e26e0::sh::SH</code></li>
+        <li>Initial supply: 10,000,000,000 SH (6 decimals)</li>
+        <li>Permanently at 0x0: 6,520,002,298 SH (65.2% of supply)</li>
+        <li>In circulation: ~3.48B SH (34.8%)</li>
+        <li>No more minting: the TreasuryCap sits at 0x0, so no new SH will ever appear</li>
+        <li>Liquidity: SH/SUI pool on Turbos</li>
+      </ul>
+      <h3>3. THE BURN</h3>
+      <p>SH has no burn button. That's not a bug, it's honesty: tokens leave circulation forever by being sent to 0x0, where no one can ever reach them, including the founder.</p>
+      <p>On December 17, 2026, 6,000,000,000 SH (60% of total supply) were sent to 0x0.<br>👉 Tx: <a href="https://suiscan.xyz/mainnet/tx/5xeZNhmh32vfVYZwqQkYHRZAX5KE6WLDjJr2RjcTHZ6K" target="_blank" rel="noopener">https://suiscan.xyz/mainnet/tx/5xeZNhmh32vfVYZwqQkYHRZAX5KE6WLDjJr2RjcTHZ6K</a></p>
+      <p>Combined with ~520M SH sent to 0x0 earlier during the pool migration, 6,520,002,298 SH (65.2%) are permanently out of circulation. The on-chain metadata still shows the initial 10B supply, but anyone can verify the 0x0 balance and the burn transaction in the explorer.</p>
+      <h3>4. GIVEAWAY: 100 SH FOR EVERYONE</h3>
+      <p>SH grows together with those who hold it. Every participant gets 100 SH from the project's tokens.</p>
+      <ul>
+        <li>Follow @OfficialSHsui</li>
+        <li>Like and repost the giveaway post</li>
+        <li>Comment "HodlSH" with your Sui wallet starting with 0x</li>
+      </ul>
+      <p>Every transfer is public and visible on-chain.<br>👉 Giveaway post: <a href="https://x.com/OfficialSHsui/status/2129652429192900645" target="_blank" rel="noopener">https://x.com/OfficialSHsui/status/2129652429192900645</a></p>
+      <h3>5. GENESIS · EPOCH 0</h3>
+      <p>The first pass into the SH world. Only SH holders can get it: one NFT per wallet, each with its own number. Minting is open until October 20, 2027 at shgenesis.netlify.app. The contract code is frozen, and no one can change it, including the founder.</p>
+      <h3>6. TIERS: BRONZE / SILVER / GOLD (in testing)</h3>
+      <p>Three separate NFTs, no more than one of each tier per wallet, no upgrades and no discounts.</p>
+      <ul>
+        <li>Bronze: 250,000 SH</li>
+        <li>Silver: 500,000 SH</li>
+        <li>Gold: 1,000,000 SH</li>
+      </ul>
+      <p>The full payment goes to 0x0. Every mint takes SH out of circulation forever.<br>In the future, holders of these NFTs will receive bonuses for holding them. The size and format of the bonuses will be announced separately.</p>
+      <h3>7. WHAT YOU WON'T FIND HERE</h3>
+      <p class="lines">No price predictions. No promises of returns. No DMs: everything happens in public. No hype.<br>Just a token, code and people who hold what they believe in.</p>
+      <p class="closing">Short the Hype. Hold the Truth. #HodlSH #Sui</p>
+    </details>
+
+    <details class="manifesto" data-lang="ru">
+      <summary>Читать Манифест v2 полностью (RU)</summary>
+      <p class="m-title">МАНИФЕСТ · v2</p>
+      <p class="lines">Мир оглох от хайпа.<br>Токены плодятся, быки ревут, а здравый смысл сгорает в комиссиях за газ.</p>
+      <p class="lines"><strong>SHORTIST</strong> — анти-мем, анти-обещания, анти-хайп.<br>Это не просто токен, это философия трезвого взгляда.</p>
+      <p class="lines">Ты не бежишь за прибылью.<br>Ты выжидаешь.<br>Ты наблюдаешь.<br>Ты держишь то, во что веришь.</p>
+      <h3>1. ПОЧЕМУ SHORTIST</h3>
+      <p>Шортист не верит обещаниям. Он верит цифрам, которые можно проверить. Поэтому в SH нет дорожных карт «to the moon», нет обещанных иксов и нет команды, которая печатает токены по ночам. Есть код в сети Sui, и каждый может его открыть.</p>
+      <h3>2. ТОКЕН</h3>
+      <ul>
+        <li>Сеть: Sui</li>
+        <li>Контракт: <code>0x66989a1d8594573e194c15dbc4fc63c28f30e4de495c00f63e1ce1ae5c2e26e0::sh::SH</code></li>
+        <li>Исходная эмиссия: 10 000 000 000 SH (6 знаков после запятой)</li>
+        <li>Навсегда на <code>0x0</code>: 6 520 002 298 SH (65,2% эмиссии)</li>
+        <li>В обращении: около 3,48 млрд SH (34,8%)</li>
+        <li>Допечатки нет: TreasuryCap лежит на адресе <code>0x0</code>, поэтому новых SH не появится никогда</li>
+        <li>Ликвидность: пул SH/SUI на Turbos</li>
+      </ul>
+      <h3>3. СЖИГАНИЕ</h3>
+      <p>У SH нет кнопки burn. Это не баг, это честность: токены навсегда выводятся из обращения переводом на адрес <code>0x0</code>, откуда их не достанет никто, включая фаундера.</p>
+      <p>17 декабря 2026 года на <code>0x0</code> отправлено 6 000 000 000 SH — 60% всей эмиссии.<br>👉 Транзакция: <a href="https://suiscan.xyz/mainnet/tx/5xeZNhmh32vfVYZwqQkYHRZAX5KE6WLDjJr2RjcTHZ6K" target="_blank" rel="noopener">https://suiscan.xyz/mainnet/tx/5xeZNhmh32vfVYZwqQkYHRZAX5KE6WLDjJr2RjcTHZ6K</a></p>
+      <p>Вместе с ~520 млн SH, попавшими на <code>0x0</code> раньше при миграции пула, из обращения навсегда выведено <strong>6 520 002 298 SH (65,2%)</strong>. В метаданных контракта по-прежнему отображается исходная эмиссия 10 млрд, но баланс <code>0x0</code> и саму транзакцию каждый может проверить в эксплорере.</p>
+      <h3>4. РАЗДАЧА: 100 SH КАЖДОМУ</h3>
+      <p>SH растёт вместе с теми, кто его держит. Каждый участник получает 100 SH из токенов проекта.<br>Условия:</p>
+      <ul>
+        <li>подписаться на @OfficialSHsui;</li>
+        <li>поставить лайк и сделать репост поста раздачи;</li>
+        <li>оставить под ним комментарий «HodlSH» и свой Sui-кошелёк, начинающийся с 0x.</li>
+      </ul>
+      <p>Все переводы публичны и видны on-chain.<br>👉 Пост раздачи: <a href="https://x.com/OfficialSHsui/status/2129652429192900645" target="_blank" rel="noopener">https://x.com/OfficialSHsui/status/2129652429192900645</a></p>
+      <h3>5. GENESIS · EPOCH 0</h3>
+      <p>Первый пропуск в мир SH. Получить его могут только холдеры SH: одна NFT на кошелёк, у каждой свой номер. Минт открыт до 20 октября 2027 года на shgenesis.netlify.app. Код контракта заморожен, и изменить его не может никто, включая фаундера.</p>
+      <h3>6. УРОВНИ: BRONZE / SILVER / GOLD (в тестировании)</h3>
+      <p>Три отдельные NFT, не больше одной каждого уровня на кошелёк, без апгрейдов и скидок.</p>
+      <ul>
+        <li>Bronze: 250 000 SH</li>
+        <li>Silver: 500 000 SH</li>
+        <li>Gold: 1 000 000 SH</li>
+      </ul>
+      <p>Оплата целиком уходит на <code>0x0</code>. Каждый минт навсегда выводит SH из обращения.<br>В будущем владельцы будут получать бонусы за удержание этих NFT. Размер и формат бонусов объявим отдельно.</p>
+      <h3>7. ЧЕГО ЗДЕСЬ НЕТ</h3>
+      <p class="lines">Нет прогнозов цены. Нет обещаний доходности. Нет личных сообщений: всё происходит публично. Нет хайпа.<br>Есть токен, код и люди, которые держат то, во что верят.</p>
+      <p class="closing">Short the Hype. Hold the Truth. #HodlSH #Sui</p>
+    </details>
+
+    <details class="manifesto" data-lang="cn">
+      <summary>阅读完整宣言 v2（中文）</summary>
+      <p class="m-title">宣言 · v2</p>
+      <p class="lines">世界已被炒作震聋。<br>代币层出不穷，公牛咆哮，常识在 Gas 费中燃烧殆尽。</p>
+      <p class="lines">SHORTIST：反迷因、反承诺、反炒作。<br>它不只是一个代币，而是一种清醒看世界的哲学。</p>
+      <p class="lines">你不追逐利润。<br>你等待。<br>你观察。<br>你持有你所相信的。</p>
+      <h3>1. 为什么是 SHORTIST</h3>
+      <p>Shortist 不相信承诺，只相信可以验证的数字。所以 SH 没有"to the moon"路线图，没有承诺的倍数，也没有半夜增发代币的团队。只有 Sui 上的代码，任何人都可以查看。</p>
+      <h3>2. 代币</h3>
+      <ul>
+        <li>网络：Sui</li>
+        <li>合约：<code>0x66989a1d8594573e194c15dbc4fc63c28f30e4de495c00f63e1ce1ae5c2e26e0::sh::SH</code></li>
+        <li>初始总量：10,000,000,000 SH（6 位小数）</li>
+        <li>永久转入 0x0：6,520,002,298 SH（占总量 65.2%）</li>
+        <li>当前流通：约 34.8 亿 SH（34.8%）</li>
+        <li>无法增发：TreasuryCap 位于 0x0 地址，永远不会出现新的 SH</li>
+        <li>流动性：Turbos 上的 SH/SUI 池</li>
+      </ul>
+      <h3>3. 销毁</h3>
+      <p>SH 没有销毁按钮。这不是漏洞，而是诚实：代币通过转入 0x0 永久退出流通，任何人都无法取回，包括创始人。</p>
+      <p>2026 年 12 月 17 日，6,000,000,000 SH（占总量的 60%）已转入 0x0。<br>👉 交易记录：<a href="https://suiscan.xyz/mainnet/tx/5xeZNhmh32vfVYZwqQkYHRZAX5KE6WLDjJr2RjcTHZ6K" target="_blank" rel="noopener">https://suiscan.xyz/mainnet/tx/5xeZNhmh32vfVYZwqQkYHRZAX5KE6WLDjJr2RjcTHZ6K</a></p>
+      <p>加上此前迁移池子时转入 0x0 的约 5.2 亿 SH，目前已有 6,520,002,298 SH（65.2%）永久退出流通。链上元数据仍显示初始总量 100 亿，但任何人都可以在区块浏览器中查验 0x0 地址余额及该笔销毁交易。</p>
+      <h3>4. 空投：每人 100 SH</h3>
+      <p>SH 与持有者共同成长。每位参与者可从项目代币中获得 100 SH。</p>
+      <ul>
+        <li>关注 @OfficialSHsui</li>
+        <li>点赞并转发空投帖</li>
+        <li>在空投帖下评论"HodlSH"并附上以 0x 开头的 Sui 钱包地址</li>
+      </ul>
+      <p>所有转账公开，链上可查。<br>👉 空投帖：<a href="https://x.com/OfficialSHsui/status/2129652429192900645" target="_blank" rel="noopener">https://x.com/OfficialSHsui/status/2129652429192900645</a></p>
+      <h3>5. GENESIS · EPOCH 0</h3>
+      <p>进入 SH 世界的第一张通行证。只有 SH 持有者可以获得：每个钱包限一枚 NFT，每枚都有独立编号。铸造开放至 2027 年 10 月 20 日，网址 shgenesis.netlify.app。合约代码已冻结，任何人都无法修改，包括创始人。</p>
+      <h3>6. 等级：BRONZE / SILVER / GOLD（测试中）</h3>
+      <p>三种独立的 NFT，每个钱包每个等级最多一枚，不可升级，没有折扣。</p>
+      <ul>
+        <li>Bronze：250,000 SH</li>
+        <li>Silver：500,000 SH</li>
+        <li>Gold：1,000,000 SH</li>
+      </ul>
+      <p>全部支付款项转入 0x0。每次铸造都会让 SH 永久退出流通。<br>未来，这些 NFT 的持有者将获得持有奖励。奖励的规模和形式将另行公布。</p>
+      <h3>7. 这里没有什么</h3>
+      <p class="lines">没有价格预测。没有收益承诺。没有私信：一切都公开进行。没有炒作。<br>只有代币、代码，以及持有自己所信之物的人。</p>
+      <p class="closing">Short the Hype. Hold the Truth. #HodlSH #Sui</p>
+    </details>
   </section>
 
   <section class="notice">
     <h2 data-lang="en">Migration notice</h2>
     <h2 data-lang="ru">О миграции</h2>
+    <h2 data-lang="cn">迁移说明</h2>
     <div data-lang="en">
       <p>SH is migrating from the legacy token <code>0x66989a1d8594573e194c15dbc4fc63c28f30e4de495c00f63e1ce1ae5c2e26e0::sh::SH</code>, which traded in the Turbos Fun pool, because Turbos Finance is winding down.</p>
       <p>The new SH (Shortist Holders) is a separate coin on Sui with the same ticker. Every holder will receive the same number of new SH tokens as they held of the legacy token (1:1). Its mainnet coin type has not been published yet and will be published on this page once it is live.</p>
-      <p>Please rely only on announcements from the official X account <a href="https://x.com/OfficialSHsui" style="color:var(--accent)">@OfficialSHsui</a> and on this website. Any coin type not listed here is not the new SH.</p>
+      <p>Please rely only on announcements from the official X account <a href="https://x.com/OfficialSHsui">@OfficialSHsui</a> and on this website. Any coin type not listed here is not the new SH.</p>
     </div>
     <div data-lang="ru">
       <p>SH переходит со старого токена <code>0x66989a1d8594573e194c15dbc4fc63c28f30e4de495c00f63e1ce1ae5c2e26e0::sh::SH</code>, который торговался в пуле Turbos Fun, потому что Turbos Finance закрывается.</p>
       <p>Новый SH (Shortist Holders) — отдельная монета на Sui с тем же тикером. Каждому холдеру будет отправлено столько же новых токенов SH, сколько у него было старых (1:1). Mainnet coin type ещё не опубликован и появится на этой странице после запуска.</p>
-      <p>Доверяй только объявлениям официального аккаунта X <a href="https://x.com/OfficialSHsui" style="color:var(--accent)">@OfficialSHsui</a> и этому сайту. Любой coin type, которого здесь нет, не является новым SH.</p>
+      <p>Доверяй только объявлениям официального аккаунта X <a href="https://x.com/OfficialSHsui">@OfficialSHsui</a> и этому сайту. Любой coin type, которого здесь нет, не является новым SH.</p>
+    </div>
+    <div data-lang="cn">
+      <p>由于 Turbos Finance 正在停止运营，SH 正从旧版代币 <code>0x66989a1d8594573e194c15dbc4fc63c28f30e4de495c00f63e1ce1ae5c2e26e0::sh::SH</code>（曾在 Turbos Fun 池中交易）进行迁移。</p>
+      <p>新的 SH（Shortist Holders）是 Sui 上一个代号相同的独立代币。每位持有者将获得与其持有的旧版代币数量相同的新 SH 代币（1:1）。其主网 coin type 尚未公布，上线后将在本页面公布。</p>
+      <p>请只信任官方 X 账号 <a href="https://x.com/OfficialSHsui">@OfficialSHsui</a> 的公告和本网站。任何未在此处列出的 coin type 都不是新的 SH。</p>
     </div>
   </section>
 
   <section>
     <h2 data-lang="en">Official links</h2>
     <h2 data-lang="ru">Официальные ссылки</h2>
+    <h2 data-lang="cn">官方链接</h2>
     <div class="links">
       <a href="https://x.com/OfficialSHsui" target="_blank" rel="noopener">X · @OfficialSHsui</a>
-      <a href="https://sh-suit-bears.netlify.app" target="_blank" rel="noopener">SH Suit Bears</a>
+      <a href="https://t.me/SH_sui" target="_blank" rel="noopener">Telegram · @SH_sui</a>
+      <a href="./bears/">SH Suit Bears</a>
     </div>
   </section>
 
   <footer>
-    <span data-lang="en">Shortist Holders (SH) · Sui</span><span data-lang="ru">Shortist Holders (SH) · Sui</span>
+    <span data-lang="en">Shortist Holders (SH) · Sui</span><span data-lang="ru">Shortist Holders (SH) · Sui</span><span data-lang="cn">Shortist Holders (SH) · Sui</span>
   </footer>
 </div>
 <script>
   (function () {
-    var en = document.getElementById('btn-en'), ru = document.getElementById('btn-ru');
-    function set(lang) {
-      document.body.classList.toggle('ru', lang === 'ru');
-      document.documentElement.lang = lang;
-      en.classList.toggle('active', lang !== 'ru');
-      ru.classList.toggle('active', lang === 'ru');
-      try { localStorage.setItem('sh-lang', lang); } catch (e) {}
+    var btns = { en: document.getElementById('btn-en'), ru: document.getElementById('btn-ru'), cn: document.getElementById('btn-cn') };
+    var htmlLang = { en: 'en', ru: 'ru', cn: 'zh-CN' };
+    function set(lang, save) {
+      if (!btns[lang]) lang = 'en';
+      var root = document.documentElement;
+      root.classList.toggle('ru', lang === 'ru');
+      root.classList.toggle('cn', lang === 'cn');
+      root.lang = htmlLang[lang];
+      for (var k in btns) btns[k].classList.toggle('active', k === lang);
+      if (save) { try { localStorage.setItem('sh-lang', lang); } catch (e) {} }
     }
-    en.addEventListener('click', function () { set('en'); });
-    ru.addEventListener('click', function () { set('ru'); });
+    btns.en.addEventListener('click', function () { set('en', true); });
+    btns.ru.addEventListener('click', function () { set('ru', true); });
+    btns.cn.addEventListener('click', function () { set('cn', true); });
     var saved = null; try { saved = localStorage.getItem('sh-lang'); } catch (e) {}
-    if (saved === 'ru') set('ru');
+    set(saved || 'en', false);
   })();
 </script>
 </body>
