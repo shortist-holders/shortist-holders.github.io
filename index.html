@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shortist Holders (SH) — Community Token on Sui</title>
+<meta name="description" content="Tired of hype and empty promises? Shortist Holders is for those who stay, build and hold together. #HodlSH">
+<meta property="og:title" content="Shortist Holders (SH) — Community Token on Sui">
+<meta property="og:description" content="Tired of hype and empty promises? Shortist Holders is for those who stay, build and hold together. #HodlSH">
+<meta property="og:image" content="./sh-icon.jpeg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="./sh-icon-256.png">
+<style>
+  :root { --bg:#0b0d12; --card:#141821; --line:#232a38; --text:#e8ecf3; --muted:#9aa4b5; --accent:#4da3ff; --warn:#f0b429; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height:1.6; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 20px 48px; }
+  header.top { display:flex; justify-content:flex-end; }
+  .lang button { background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:8px; padding:6px 12px; cursor:pointer; font-size:14px; }
+  .lang button.active { color:var(--text); border-color:var(--accent); }
+  .hero { text-align:center; padding: 24px 0 8px; }
+  .hero img { width: 180px; height: 180px; border-radius: 50%; border: 3px solid var(--line); box-shadow: 0 0 40px rgba(77,163,255,.18); }
+  h1 { font-size: clamp(28px, 5vw, 42px); margin: 18px 0 4px; }
+  .ticker { color: var(--accent); font-weight: 600; letter-spacing: .04em; }
+  .tagline { font-size: clamp(17px, 2.4vw, 20px); color: var(--text); max-width: 640px; margin: 14px auto 0; }
+  .tagline .hash { color: var(--accent); }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-top: 22px; }
+  h2 { margin: 0 0 12px; font-size: 20px; }
+  table { width:100%; border-collapse: collapse; }
+  td { padding: 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { color: var(--muted); width: 38%; padding-right: 12px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; word-break: break-all; background:#0e1118; padding: 2px 6px; border-radius: 6px; }
+  .notice { border-left: 4px solid var(--warn); }
+  ul { padding-left: 20px; margin: 8px 0 0; }
+  .links { display:flex; flex-wrap:wrap; gap: 12px; }
+  .links a { color: var(--text); text-decoration: none; border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; background:#0e1118; }
+  .links a:hover { border-color: var(--accent); }
+  footer { color: var(--muted); font-size: 13px; text-align:center; margin-top: 28px; }
+  [data-lang="ru"] { display: none; }
+  body.ru [data-lang="en"] { display: none; }
+  body.ru [data-lang="ru"] { display: block; }
+  body.ru td[data-lang="ru"], body.ru span[data-lang="ru"] { display: inline; }
+  body.ru li[data-lang="ru"] { display: list-item; }
+  @media (max-width: 520px) { td { display:block; } td:first-child { width:100%; padding-bottom:0; border-bottom:none; } td:last-child { padding-top:0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="lang" role="group" aria-label="Language">
+      <button id="btn-en" class="active" type="button">EN</button>
+      <button id="btn-ru" type="button">RU</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <img src="./sh-icon-256.png" width="256" height="256" alt="Shortist Holders (SH) logo">
+    <h1>Shortist Holders <span class="ticker">(SH)</span></h1>
+    <div data-lang="en" class="ticker">Community Token on Sui</div>
+    <div data-lang="ru" class="ticker">Токен сообщества на Sui</div>
+    <p class="tagline">Tired of hype and empty promises? Shortist Holders is for those who stay, build and hold together. <span class="hash">#HodlSH</span></p>
+    <p class="tagline" data-lang="ru">Устал от хайпа и пустых обещаний? Shortist Holders для тех, кто остаётся, строит и держит вместе. <span class="hash">#HodlSH</span></p>
+  </div>
+
+  <section>
+    <h2 data-lang="en">Tokenomics</h2>
+    <h2 data-lang="ru">Токеномика</h2>
+    <table>
+      <tr><td><span data-lang="en">Network</span><span data-lang="ru">Сеть</span></td><td>Sui</td></tr>
+      <tr><td><span data-lang="en">Name</span><span data-lang="ru">Название</span></td><td>Shortist Holders</td></tr>
+      <tr><td><span data-lang="en">Ticker</span><span data-lang="ru">Тикер</span></td><td>SH</td></tr>
+      <tr><td><span data-lang="en">Total Supply</span><span data-lang="ru">Общий выпуск</span></td><td><span data-lang="en">10,000,000,000 SH (Fixed)</span><span data-lang="ru">10 000 000 000 SH (фиксированный)</span></td></tr>
+      <tr><td>Decimals</td><td>6</td></tr>
+      <tr><td><span data-lang="en">Contract properties</span><span data-lang="ru">Свойства контракта</span></td>
+          <td><span data-lang="en">Fixed supply (no minting), immutable metadata, no admin controls, no blacklist / deny list.</span><span data-lang="ru">Фиксированный выпуск (допечатать нельзя), неизменяемые метаданные, нет админа, нет чёрного списка (deny list).</span></td></tr>
+      <tr><td><span data-lang="en">New coin type</span><span data-lang="ru">Новый coin type</span></td>
+          <td><span data-lang="en">Not published yet. It will be listed here once live.</span><span data-lang="ru">Ещё не опубликован. Появится здесь после запуска.</span></td></tr>
+      <tr><td><span data-lang="en">Icon</span><span data-lang="ru">Иконка</span></td>
+          <td><a href="./sh-icon.png" style="color:var(--accent)">sh-icon.png</a> (1000×1000) · <a href="./sh-icon-256.png" style="color:var(--accent)">sh-icon-256.png</a> (256×256)</td></tr>
+    </table>
+  </section>
+
+  <section class="notice">
+    <h2 data-lang="en">Migration notice</h2>
+    <h2 data-lang="ru">О миграции</h2>
+    <div data-lang="en">
+      <p>SH is migrating from the legacy token <code>0x66989a1d8594573e194c15dbc4fc63c28f30e4de495c00f63e1ce1ae5c2e26e0::sh::SH</code>, which traded in the Turbos Fun pool, because Turbos Finance is winding down.</p>
+      <p>The new SH (Shortist Holders) is a separate coin on Sui with the same ticker. Every holder will receive the same number of new SH tokens as they held of the legacy token (1:1). Its mainnet coin type has not been published yet and will be published on this page once it is live.</p>
+      <p>Please rely only on announcements from the official X account <a href="https://x.com/OfficialSHsui" style="color:var(--accent)">@OfficialSHsui</a> and on this website. Any coin type not listed here is not the new SH.</p>
+    </div>
+    <div data-lang="ru">
+      <p>SH переходит со старого токена <code>0x66989a1d8594573e194c15dbc4fc63c28f30e4de495c00f63e1ce1ae5c2e26e0::sh::SH</code>, который торговался в пуле Turbos Fun, потому что Turbos Finance закрывается.</p>
+      <p>Новый SH (Shortist Holders) — отдельная монета на Sui с тем же тикером. Каждому холдеру будет отправлено столько же новых токенов SH, сколько у него было старых (1:1). Mainnet coin type ещё не опубликован и появится на этой странице после запуска.</p>
+      <p>Доверяй только объявлениям официального аккаунта X <a href="https://x.com/OfficialSHsui" style="color:var(--accent)">@OfficialSHsui</a> и этому сайту. Любой coin type, которого здесь нет, не является новым SH.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-lang="en">Official links</h2>
+    <h2 data-lang="ru">Официальные ссылки</h2>
+    <div class="links">
+      <a href="https://x.com/OfficialSHsui" target="_blank" rel="noopener">X · @OfficialSHsui</a>
+      <a href="https://sh-suit-bears.netlify.app" target="_blank" rel="noopener">SH Suit Bears</a>
+    </div>
+  </section>
+
+  <footer>
+    <span data-lang="en">Shortist Holders (SH) · Sui</span><span data-lang="ru">Shortist Holders (SH) · Sui</span>
+  </footer>
+</div>
+<script>
+  (function () {
+    var en = document.getElementById('btn-en'), ru = document.getElementById('btn-ru');
+    function set(lang) {
+      document.body.classList.toggle('ru', lang === 'ru');
+      document.documentElement.lang = lang;
+      en.classList.toggle('active', lang !== 'ru');
+      ru.classList.toggle('active', lang === 'ru');
+      try { localStorage.setItem('sh-lang', lang); } catch (e) {}
+    }
+    en.addEventListener('click', function () { set('en'); });
+    ru.addEventListener('click', function () { set('ru'); });
+    var saved = null; try { saved = localStorage.getItem('sh-lang'); } catch (e) {}
+    if (saved === 'ru') set('ru');
+  })();
+</script>
+</body>
+</html>
