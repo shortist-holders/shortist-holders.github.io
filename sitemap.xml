@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://shortist-holders.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shortist-holders.github.io/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shortist-holders.github.io/ru/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://shortist-holders.github.io/zh/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortist-holders.github.io/" />
+  </url>
+  <url>
+    <loc>https://shortist-holders.github.io/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shortist-holders.github.io/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shortist-holders.github.io/ru/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://shortist-holders.github.io/zh/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortist-holders.github.io/" />
+  </url>
+  <url>
+    <loc>https://shortist-holders.github.io/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shortist-holders.github.io/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://shortist-holders.github.io/ru/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://shortist-holders.github.io/zh/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shortist-holders.github.io/" />
+  </url>
+  <url>
+    <loc>https://shortist-holders.github.io/swap/</loc>
+  </url>
+  <url>
+    <loc>https://shortist-holders.github.io/bears/</loc>
+  </url>
+  <url>
+    <loc>https://shortist-holders.github.io/epoch0/</loc>
+  </url>
+</urlset>
